@@ -1,0 +1,4 @@
+.pio
+sdkconfig.udp-uart-bridge
+CMakeLists.txt
+wifi_credentials.h
