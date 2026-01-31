@@ -115,6 +115,8 @@ static void udp_rx_task(void *arg) {
     int n = recvfrom(g_sock_in, udp_buf, sizeof(udp_buf), 0, (struct sockaddr *)&src, &slen);
     if (n <= 0) continue;
 
+    ESP_LOGI(TAG, "UDP RX: %d bytes from %s:%u", n, inet_ntoa(src.sin_addr), ntohs(src.sin_port));
+
     // Record last sender
     g_last_sender = src;
     g_have_sender = true;
@@ -122,10 +124,16 @@ static void udp_rx_task(void *arg) {
     size_t enc_len = build_encoded_frame(CHAN_TC_IN, udp_buf, (size_t)n,
                                          tx_enc, sizeof(tx_enc),
                                          scratch_dec, sizeof(scratch_dec));
-    if (enc_len == 0) continue;
+    if (enc_len == 0) {
+      ESP_LOGW(TAG, "UDP RX: build_encoded_frame failed");
+      continue;
+    }
+
+    ESP_LOGI(TAG, "UDP RX: encoded %zu bytes for UART", enc_len);
 
     // Write to UART (best-effort)
-    uart_write_bytes(UART_PORT, (const char *)tx_enc, (size_t)enc_len);
+    int bytes_written = uart_write_bytes(UART_PORT, (const char *)tx_enc, (size_t)enc_len);
+    ESP_LOGI(TAG, "UDP RX: wrote %d bytes to UART", bytes_written);
   }
 }
 
