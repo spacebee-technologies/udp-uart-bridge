@@ -9,7 +9,7 @@
 static const char *TAG = "uart_handler";
 
 #ifndef UART_BAUD
-#define UART_BAUD 460800
+#define UART_BAUD 115200
 #endif
 
 #ifndef UART_PORT
