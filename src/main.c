@@ -141,7 +141,7 @@ void app_main(void) {
   }
 
   xTaskCreate(uart_rx_task, "uart_rx", 4096, NULL, 10, NULL);
-  xTaskCreate(udp_rx_task,  "udp_rx",  4096, NULL, 10, NULL);
+  xTaskCreate(udp_rx_task,  "udp_rx",  8192, NULL, 10, NULL);
 
   ESP_LOGI(TAG, "Bridge running. last-sender wins on UDP:%d", UDP_PORT_TC_IN);
 }
